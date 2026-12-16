@@ -3,4 +3,5 @@
   <a href="${ctx}/admin/categories" class="${fn:startsWith(path,'/admin/categories') ? 'on' : ''}">Danh mục</a>
   <a href="${ctx}/admin/users" class="${fn:startsWith(path,'/admin/users') ? 'on' : ''}">Người dùng</a>
   <a href="${ctx}/admin/orders" class="${fn:startsWith(path,'/admin/orders') ? 'on' : ''}">Đơn hàng</a>
+  <a href="${ctx}/admin/topups" class="${fn:startsWith(path,'/admin/topups') ? 'on' : ''}">Duyệt nạp</a>
 </div>

@@ -7,7 +7,7 @@
 <p class="muted">Tổng cộng ${users.size()} tài khoản.</p>
 <div class="panel table-wrap">
   <table>
-    <tr><th>ID</th><th>Tên đăng nhập</th><th>Họ tên</th><th>Email</th><th>Vai trò</th><th>Trạng thái</th><th class="right">Xu</th><th class="right">Kim cương</th><th class="right">Số mèo</th><th>Ngày tạo</th><th></th></tr>
+    <tr><th>ID</th><th>Tên đăng nhập</th><th>Họ tên</th><th>Email</th><th>Vai trò</th><th>Trạng thái</th><th class="right">Xu</th><th class="right">Kim cương</th><th class="right">Số mèo</th><th>Ngày tạo</th><th>Thao tác</th></tr>
     <c:forEach var="u" items="${users}">
       <tr>
         <td>${u.id}</td>
@@ -20,7 +20,15 @@
         <td class="right"><fmt:formatNumber value="${u.diamonds}"/></td>
         <td class="right">${u.ownedCount}</td>
         <td><fmt:formatDate value="${u.createdAt}" pattern="dd/MM/yyyy HH:mm"/></td>
-        <td>
+        <td style="white-space:nowrap">
+          <form class="inline" method="post" action="${ctx}/admin/users" style="display:inline-flex;gap:4px;align-items:center;margin-right:6px">
+            <input type="hidden" name="_csrf" value="${sessionScope.csrf}">
+            <input type="hidden" name="id" value="${u.id}">
+            <input type="hidden" name="action" value="gift">
+            <input type="number" name="diamonds" min="1" max="1000000" placeholder="Số KC" required style="width:76px;padding:4px 6px">
+            <input type="text" name="note" placeholder="Lý do (tùy chọn)" maxlength="100" style="width:110px;padding:4px 6px">
+            <button class="btn btn-sm btn-green" type="submit">+ Tặng KC</button>
+          </form>
           <c:if test="${!u.admin}">
             <form class="inline" method="post" action="${ctx}/admin/users"
                   onsubmit="return confirm('${u.locked ? 'Mở khóa' : 'Khóa'} tài khoản ${u.username}?')">

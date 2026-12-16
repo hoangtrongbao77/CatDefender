@@ -10,10 +10,8 @@ import jakarta.servlet.http.*;
 import java.io.IOException;
 import java.util.List;
 
-/** Nap game: mua cac goi KIM CUONG (thanh toan GIA LAP, khong ket noi cong thanh toan that). */
 @WebServlet("/topup")
 public class TopupServlet extends HttpServlet {
-    /** id, so kim cuong, gia (VND), anh minh hoa (ShopIconN), tang them (kim cuong) */
     public static final List<int[]> PACKS = List.of(
             new int[]{1, 50,  20000,  2, 0},
             new int[]{2, 120, 45000,  3, 10},
@@ -21,12 +19,14 @@ public class TopupServlet extends HttpServlet {
             new int[]{4, 800, 249000, 6, 150});
     private static final List<String> METHODS = List.of("MOMO", "BANK", "QR");
     private final UserDao userDao = new UserDaoImpl();
+    private final TopupDao topupDao = new TopupDaoImpl();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         User u = userDao.findById(Web.currentUser(req).getId());
         req.getSession().setAttribute("user", u);
         req.setAttribute("packs", PACKS);
+        req.setAttribute("requests", topupDao.findByUser(u.getId(), 20));
         req.getRequestDispatcher("/WEB-INF/views/topup.jsp").forward(req, resp);
     }
 
@@ -40,9 +40,8 @@ public class TopupServlet extends HttpServlet {
             Web.flash(req, "error", "Vui lòng chọn gói nạp và phương thức thanh toán.");
         } else {
             int total = pack[1] + pack[4];
-            userDao.addDiamonds(u.getId(), total, "TOPUP", "Nạp " + total + " kim cương (giả lập " + method + ")");
-            req.getSession().setAttribute("user", userDao.findById(u.getId()));
-            Web.flash(req, "success", "Nạp thành công +" + total + " kim cương (thanh toán giả lập, không trừ tiền thật).");
+            topupDao.create(u.getId(), total, pack[2], method);
+            Web.flash(req, "success", "Đã gửi yêu cầu nạp +" + total + " kim cương. Vui lòng chờ Admin duyệt!");
         }
         Web.redirect(req, resp, "/topup");
     }
