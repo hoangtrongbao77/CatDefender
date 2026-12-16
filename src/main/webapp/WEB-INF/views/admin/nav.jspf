@@ -1,0 +1,6 @@
+<div class="tabs" aria-label="Quản trị">
+  <a href="${ctx}/admin/products" class="${fn:startsWith(path,'/admin/products') ? 'on' : ''}">Nhân vật</a>
+  <a href="${ctx}/admin/categories" class="${fn:startsWith(path,'/admin/categories') ? 'on' : ''}">Danh mục</a>
+  <a href="${ctx}/admin/users" class="${fn:startsWith(path,'/admin/users') ? 'on' : ''}">Người dùng</a>
+  <a href="${ctx}/admin/orders" class="${fn:startsWith(path,'/admin/orders') ? 'on' : ''}">Đơn hàng</a>
+</div>

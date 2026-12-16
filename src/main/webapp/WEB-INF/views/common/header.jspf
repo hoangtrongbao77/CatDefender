@@ -1,0 +1,53 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<c:set var="path" value="${requestScope['jakarta.servlet.forward.servlet_path']}"/>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><c:out value="${pageTitle}"/> · Cat Defender</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="${ctx}/assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="${ctx}/home"><img src="${ctx}/assets/ui/Uplogo1.png" alt="">Cat Defender</a>
+    <c:choose>
+      <c:when test="${not empty sessionScope.user}">
+        <nav class="nav" aria-label="Điều hướng chính">
+          <a href="${ctx}/shop" class="${fn:startsWith(path,'/shop') || fn:startsWith(path,'/product') ? 'on' : ''}">Cửa hàng</a>
+          <a href="${ctx}/inventory" class="${fn:startsWith(path,'/inventory') ? 'on' : ''}">Kho mèo</a>
+          <a href="${ctx}/topup" class="${fn:startsWith(path,'/topup') ? 'on' : ''}">Nạp</a>
+          <c:if test="${sessionScope.user.admin}">
+            <a href="${ctx}/admin/products" class="${fn:startsWith(path,'/admin') ? 'on' : ''}">Quản trị</a>
+          </c:if>
+        </nav>
+        <span class="spacer"></span>
+        <a class="btn-play ${fn:startsWith(path,'/play') ? 'on' : ''}" href="${ctx}/play"><span class="tri" aria-hidden="true"></span>CHƠI GAME</a>
+        <div class="userbox">
+          <a class="coin pill" href="${ctx}/wallet" title="Ví xu"><img src="${ctx}/assets/ui/CoinIcon.png" alt="Xu"><fmt:formatNumber value="${sessionScope.user.coins}"/></a>
+          <a class="coin gem pill" href="${ctx}/topup" title="Kim cương · bấm để nạp"><img src="${ctx}/assets/ui/DiamondIcon.svg" alt="Kim cương"><fmt:formatNumber value="${sessionScope.user.diamonds}"/></a>
+          <a class="muted" href="${ctx}/password" title="Đổi mật khẩu"><c:out value="${sessionScope.user.fullName}"/> · Đổi mật khẩu</a>
+          <a class="btn btn-sm btn-danger" href="${ctx}/logout">Đăng xuất</a>
+        </div>
+      </c:when>
+      <c:otherwise>
+        <span class="spacer"></span>
+        <div class="userbox">
+          <a class="btn btn-sm" href="${ctx}/login">Đăng nhập</a>
+        </div>
+      </c:otherwise>
+    </c:choose>
+  </div>
+</header>
+<main class="wrap">
+<c:if test="${not empty sessionScope.flash}">
+  <div class="alert alert-${sessionScope.flash[0]}" role="status"><c:out value="${sessionScope.flash[1]}"/></div>
+  <c:remove var="flash" scope="session"/>
+</c:if>

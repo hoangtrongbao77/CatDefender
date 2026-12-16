@@ -1,0 +1,35 @@
+<%-- Dung ben trong <c:forEach var="p" ...>; can bien: owned (Set) --%>
+<article class="card">
+  <a class="pic" href="${ctx}/product?id=${p.id}" aria-label="Xem ${fn:escapeXml(p.name)}">
+    <img src="${ctx}/assets/sprites/cat${p.spriteId}_thumb.png" alt="Mèo <c:out value='${p.name}'/>" loading="lazy">
+  </a>
+  <div class="body">
+    <span class="cat"><c:out value="${p.categoryName}"/></span>
+    <h3><a href="${ctx}/product?id=${p.id}" style="color:inherit"><c:out value="${p.name}"/></a></h3>
+    <div class="stats">
+      <span class="stat">Dame <b>${p.damage}</b></span>
+      <span class="stat">Tốc độ <b><fmt:formatNumber value="${1000 / p.fireRateMs}" maxFractionDigits="1"/>/s</b></span>
+    </div>
+    <div class="foot">
+      <span class="coin ${p.diamondOnly ? 'gem' : ''}">
+        <c:choose>
+          <c:when test="${p.diamondOnly}"><img src="${ctx}/assets/ui/DiamondIcon.svg" alt="Kim cương"></c:when>
+          <c:otherwise><img src="${ctx}/assets/ui/CoinIcon.png" alt="Xu"></c:otherwise>
+        </c:choose>
+        <c:choose><c:when test="${p.free}">Miễn phí</c:when><c:otherwise><fmt:formatNumber value="${p.price}"/></c:otherwise></c:choose>
+      </span>
+      <c:choose>
+        <c:when test="${owned.contains(p.id) || p.free && not empty sessionScope.user}"><span class="tag-owned">Đã sở hữu</span></c:when>
+        <c:when test="${p.diamondOnly && sessionScope.user.diamonds < p.price}"><a class="btn btn-sm btn-ghost" href="${ctx}/topup">Nạp kim cương</a></c:when>
+        <c:otherwise>
+          <form class="inline" method="post" action="${ctx}/buy">
+            <input type="hidden" name="_csrf" value="${sessionScope.csrf}">
+            <input type="hidden" name="id" value="${p.id}">
+            <input type="hidden" name="back" value="/shop">
+            <button class="btn btn-sm btn-green" type="submit">Mua</button>
+          </form>
+        </c:otherwise>
+      </c:choose>
+    </div>
+  </div>
+</article>

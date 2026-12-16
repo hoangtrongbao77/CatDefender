@@ -1,0 +1,470 @@
+{
+ "cats": {
+  "1": {
+   "idle": {
+    "file": "cat1_idle.png",
+    "n": 10,
+    "w": 70,
+    "h": 90
+   },
+   "shoot": {
+    "file": "cat1_shoot.png",
+    "n": 10,
+    "w": 70,
+    "h": 90
+   }
+  },
+  "2": {
+   "idle": {
+    "file": "cat2_idle.png",
+    "n": 10,
+    "w": 71,
+    "h": 90
+   },
+   "shoot": {
+    "file": "cat2_shoot.png",
+    "n": 10,
+    "w": 71,
+    "h": 90
+   }
+  },
+  "3": {
+   "idle": {
+    "file": "cat3_idle.png",
+    "n": 10,
+    "w": 89,
+    "h": 98
+   },
+   "shoot": {
+    "file": "cat3_shoot.png",
+    "n": 10,
+    "w": 89,
+    "h": 98
+   }
+  },
+  "4": {
+   "idle": {
+    "file": "cat4_idle.png",
+    "n": 10,
+    "w": 80,
+    "h": 100
+   },
+   "shoot": {
+    "file": "cat4_shoot.png",
+    "n": 10,
+    "w": 80,
+    "h": 100
+   }
+  },
+  "5": {
+   "idle": {
+    "file": "cat5_idle.png",
+    "n": 10,
+    "w": 90,
+    "h": 102
+   },
+   "shoot": {
+    "file": "cat5_shoot.png",
+    "n": 10,
+    "w": 90,
+    "h": 102
+   }
+  },
+  "6": {
+   "idle": {
+    "file": "cat6_idle.png",
+    "n": 10,
+    "w": 125,
+    "h": 92
+   },
+   "shoot": {
+    "file": "cat6_shoot.png",
+    "n": 10,
+    "w": 125,
+    "h": 92
+   }
+  },
+  "7": {
+   "idle": {
+    "file": "cat7_idle.png",
+    "n": 10,
+    "w": 125,
+    "h": 92
+   },
+   "shoot": {
+    "file": "cat7_shoot.png",
+    "n": 10,
+    "w": 125,
+    "h": 92
+   }
+  },
+  "8": {
+   "idle": {
+    "file": "cat8_idle.png",
+    "n": 10,
+    "w": 125,
+    "h": 92
+   },
+   "shoot": {
+    "file": "cat8_shoot.png",
+    "n": 10,
+    "w": 125,
+    "h": 92
+   }
+  },
+  "9": {
+   "idle": {
+    "file": "cat9_idle.png",
+    "n": 10,
+    "w": 125,
+    "h": 113
+   },
+   "shoot": {
+    "file": "cat9_shoot.png",
+    "n": 10,
+    "w": 125,
+    "h": 113
+   }
+  },
+  "10": {
+   "idle": {
+    "file": "cat10_idle.png",
+    "n": 10,
+    "w": 125,
+    "h": 114
+   },
+   "shoot": {
+    "file": "cat10_shoot.png",
+    "n": 10,
+    "w": 125,
+    "h": 114
+   }
+  },
+  "11": {
+   "idle": {
+    "file": "cat11_idle.png",
+    "n": 10,
+    "w": 89,
+    "h": 100
+   },
+   "shoot": {
+    "file": "cat11_shoot.png",
+    "n": 10,
+    "w": 89,
+    "h": 100
+   }
+  },
+  "12": {
+   "idle": {
+    "file": "cat12_idle.png",
+    "n": 10,
+    "w": 89,
+    "h": 99
+   },
+   "shoot": {
+    "file": "cat12_shoot.png",
+    "n": 10,
+    "w": 89,
+    "h": 99
+   }
+  },
+  "13": {
+   "idle": {
+    "file": "cat13_idle.png",
+    "n": 10,
+    "w": 89,
+    "h": 96
+   },
+   "shoot": {
+    "file": "cat13_shoot.png",
+    "n": 10,
+    "w": 89,
+    "h": 96
+   }
+  },
+  "14": {
+   "idle": {
+    "file": "cat14_idle.png",
+    "n": 10,
+    "w": 89,
+    "h": 102
+   },
+   "shoot": {
+    "file": "cat14_shoot.png",
+    "n": 10,
+    "w": 89,
+    "h": 102
+   }
+  },
+  "15": {
+   "idle": {
+    "file": "cat15_idle.png",
+    "n": 10,
+    "w": 90,
+    "h": 100
+   },
+   "shoot": {
+    "file": "cat15_shoot.png",
+    "n": 10,
+    "w": 90,
+    "h": 100
+   }
+  }
+ },
+ "enemies": {
+  "reg1": {
+   "walk": {
+    "file": "reg1_walk.png",
+    "n": 18,
+    "w": 102,
+    "h": 78
+   },
+   "attack": {
+    "file": "reg1_attack.png",
+    "n": 13,
+    "w": 102,
+    "h": 78
+   },
+   "dead": {
+    "file": "reg1_dead.png",
+    "n": 20,
+    "w": 102,
+    "h": 78
+   }
+  },
+  "reg2": {
+   "walk": {
+    "file": "reg2_walk.png",
+    "n": 18,
+    "w": 125,
+    "h": 95
+   },
+   "attack": {
+    "file": "reg2_attack.png",
+    "n": 13,
+    "w": 125,
+    "h": 95
+   },
+   "dead": {
+    "file": "reg2_dead.png",
+    "n": 20,
+    "w": 125,
+    "h": 95
+   }
+  },
+  "reg3": {
+   "walk": {
+    "file": "reg3_walk.png",
+    "n": 18,
+    "w": 131,
+    "h": 91
+   },
+   "attack": {
+    "file": "reg3_attack.png",
+    "n": 13,
+    "w": 131,
+    "h": 91
+   },
+   "dead": {
+    "file": "reg3_dead.png",
+    "n": 20,
+    "w": 131,
+    "h": 91
+   }
+  },
+  "reg4": {
+   "walk": {
+    "file": "reg4_walk.png",
+    "n": 18,
+    "w": 109,
+    "h": 86
+   },
+   "attack": {
+    "file": "reg4_attack.png",
+    "n": 13,
+    "w": 109,
+    "h": 86
+   },
+   "dead": {
+    "file": "reg4_dead.png",
+    "n": 20,
+    "w": 109,
+    "h": 86
+   }
+  },
+  "reg5": {
+   "walk": {
+    "file": "reg5_walk.png",
+    "n": 18,
+    "w": 102,
+    "h": 80
+   },
+   "attack": {
+    "file": "reg5_attack.png",
+    "n": 13,
+    "w": 102,
+    "h": 80
+   },
+   "dead": {
+    "file": "reg5_dead.png",
+    "n": 20,
+    "w": 102,
+    "h": 80
+   }
+  },
+  "reg6": {
+   "walk": {
+    "file": "reg6_walk.png",
+    "n": 18,
+    "w": 127,
+    "h": 90
+   },
+   "attack": {
+    "file": "reg6_attack.png",
+    "n": 13,
+    "w": 127,
+    "h": 90
+   },
+   "dead": {
+    "file": "reg6_dead.png",
+    "n": 20,
+    "w": 127,
+    "h": 90
+   }
+  },
+  "reg7": {
+   "walk": {
+    "file": "reg7_walk.png",
+    "n": 18,
+    "w": 114,
+    "h": 84
+   },
+   "attack": {
+    "file": "reg7_attack.png",
+    "n": 13,
+    "w": 114,
+    "h": 84
+   },
+   "dead": {
+    "file": "reg7_dead.png",
+    "n": 20,
+    "w": 114,
+    "h": 84
+   }
+  },
+  "reg8": {
+   "walk": {
+    "file": "reg8_walk.png",
+    "n": 18,
+    "w": 124,
+    "h": 83
+   },
+   "attack": {
+    "file": "reg8_attack.png",
+    "n": 13,
+    "w": 124,
+    "h": 83
+   },
+   "dead": {
+    "file": "reg8_dead.png",
+    "n": 20,
+    "w": 124,
+    "h": 83
+   }
+  },
+  "boss1": {
+   "walk": {
+    "file": "boss1_walk.png",
+    "n": 18,
+    "w": 162,
+    "h": 117
+   },
+   "attack": {
+    "file": "boss1_attack.png",
+    "n": 20,
+    "w": 162,
+    "h": 117
+   },
+   "dead": {
+    "file": "boss1_dead.png",
+    "n": 17,
+    "w": 162,
+    "h": 117
+   }
+  },
+  "boss3": {
+   "walk": {
+    "file": "boss3_walk.png",
+    "n": 18,
+    "w": 162,
+    "h": 124
+   },
+   "attack": {
+    "file": "boss3_attack.png",
+    "n": 20,
+    "w": 162,
+    "h": 124
+   },
+   "dead": {
+    "file": "boss3_dead.png",
+    "n": 17,
+    "w": 162,
+    "h": 124
+   }
+  },
+  "boss5": {
+   "walk": {
+    "file": "boss5_walk.png",
+    "n": 15,
+    "w": 144,
+    "h": 124
+   },
+   "attack": {
+    "file": "boss5_attack.png",
+    "n": 15,
+    "w": 144,
+    "h": 124
+   },
+   "dead": {
+    "file": "boss5_dead.png",
+    "n": 17,
+    "w": 144,
+    "h": 124
+   }
+  },
+  "boss7": {
+   "walk": {
+    "file": "boss7_walk.png",
+    "n": 15,
+    "w": 129,
+    "h": 107
+   },
+   "attack": {
+    "file": "boss7_attack.png",
+    "n": 15,
+    "w": 129,
+    "h": 107
+   },
+   "dead": {
+    "file": "boss7_dead.png",
+    "n": 17,
+    "w": 129,
+    "h": 107
+   }
+  }
+ },
+ "fx": {
+  "explosion": {
+   "file": "fx_explosion.png",
+   "n": 20,
+   "w": 312,
+   "h": 304
+  },
+  "shoot": {
+   "file": "fx_shoot.png",
+   "n": 15,
+   "w": 72,
+   "h": 48
+  }
+ }
+}
