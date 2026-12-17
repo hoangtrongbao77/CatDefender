@@ -21,9 +21,9 @@
   </div>
   <label>Phương thức thanh toán</label>
   <div class="methods">
-    <label><input type="radio" name="method" value="MOMO" required><span>Ví MoMo (giả lập)</span></label>
-    <label><input type="radio" name="method" value="BANK"><span>Thẻ ngân hàng (giả lập)</span></label>
-    <label><input type="radio" name="method" value="QR"><span>Quét mã QR (giả lập)</span></label>
+    <label><input type="radio" name="method" value="MOMO" required><span>Ví MoMo</span></label>
+    <label><input type="radio" name="method" value="BANK"><span>Thẻ ngân hàng</span></label>
+    <label><input type="radio" name="method" value="QR"><span>Quét mã QR</span></label>
   </div>
   <p><button class="btn btn-green" type="submit">Gửi yêu cầu nạp</button>
      <a class="btn btn-ghost" href="${ctx}/wallet">Lịch sử ví</a></p>
