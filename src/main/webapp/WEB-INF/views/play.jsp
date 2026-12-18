@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <c:set var="pageTitle" value="Chơi game"/>
 <%@ include file="common/header.jspf" %>
-<h1>Thủ thành cùng đội mèo</h1>
+<h1>Cat Defender</h1>
 <div class="gamebox">
   <div class="canvas-holder">
     <canvas id="game" width="960" height="540" data-base="${ctx}" data-csrf="${sessionScope.csrf}"
