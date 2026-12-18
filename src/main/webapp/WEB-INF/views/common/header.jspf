@@ -17,7 +17,9 @@
 <body>
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="${ctx}/home"><img src="${ctx}/assets/ui/Uplogo1.png" alt="">Cat Defender</a>
+    <a class="brand" href="${ctx}/home">
+  <img src="${ctx}/assets/ui/Logo.png" alt="Merge Cats Defender" style="height:44px;width:auto;display:block">
+</a>
     <c:choose>
       <c:when test="${not empty sessionScope.user}">
         <nav class="nav" aria-label="Điều hướng chính">
