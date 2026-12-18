@@ -55,41 +55,41 @@ public class AuthServlet extends HttpServlet {
         Web.redirect(req, resp, Web.safeNext(Web.str(req, "next")));
     }
 
-private void register(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-    String username = Web.str(req, "username");
-    String fullName = Web.str(req, "fullName");
-    String email = Web.str(req, "email").toLowerCase();
-    String pw = req.getParameter("password") == null ? "" : req.getParameter("password");
-    String error = null;
-    if (!username.matches("[A-Za-z0-9_]{3,20}")) error = "Tên đăng nhập 3-20 ký tự: chữ, số hoặc dấu gạch dưới.";
-    else if (fullName.isEmpty() || fullName.length() > 60) error = "Vui lòng nhập họ tên (tối đa 60 ký tự).";
-    else if (!EMAIL.matcher(email).matches() || email.length() > 120) error = "Email/Gmail không hợp lệ (ví dụ: tenban@gmail.com).";
-    else if (pw.length() < 6) error = "Mật khẩu tối thiểu 6 ký tự.";
-    else if (!pw.equals(req.getParameter("confirm"))) error = "Mật khẩu nhập lại không khớp.";
-    else if (userDao.findByUsername(username) != null) error = "Tên đăng nhập đã tồn tại.";
-    else if (userDao.findByEmail(email) != null) error = "Email này đã được dùng cho một tài khoản khác.";
-    if (error != null) {
-        req.setAttribute("error", error);
+    private void register(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        String username = Web.str(req, "username");
+        String fullName = Web.str(req, "fullName");
+        String email = Web.str(req, "email").toLowerCase();
+        String pw = req.getParameter("password") == null ? "" : req.getParameter("password");
+        String error = null;
+        if (!username.matches("[A-Za-z0-9_]{3,20}")) error = "Tên đăng nhập 3-20 ký tự: chữ, số hoặc dấu gạch dưới.";
+        else if (fullName.isEmpty() || fullName.length() > 60) error = "Vui lòng nhập họ tên (tối đa 60 ký tự).";
+        else if (!EMAIL.matcher(email).matches() || email.length() > 120) error = "Email/Gmail không hợp lệ (ví dụ: tenban@gmail.com).";
+        else if (pw.length() < 6) error = "Mật khẩu tối thiểu 6 ký tự.";
+        else if (!pw.equals(req.getParameter("confirm"))) error = "Mật khẩu nhập lại không khớp.";
+        else if (userDao.findByUsername(username) != null) error = "Tên đăng nhập đã tồn tại.";
+        else if (userDao.findByEmail(email) != null) error = "Email này đã được dùng cho một tài khoản khác.";
+        if (error != null) {
+            req.setAttribute("error", error);
+            req.setAttribute("username", username);
+            req.setAttribute("fullName", fullName);
+            req.setAttribute("email", email);
+            req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, resp);
+            return;
+        }
+        User u = new User();
+        u.setUsername(username); u.setFullName(fullName); u.setEmail(email);
+        u.setPasswordHash(PasswordUtil.hash(pw)); u.setCoins(STARTER_COINS);
+        int id = userDao.create(u, STARTER_PRODUCT_ID);
+        if (u.isLocked()) {
+        req.setAttribute("error", "Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên.");
         req.setAttribute("username", username);
-        req.setAttribute("fullName", fullName);
-        req.setAttribute("email", email);
-        req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, resp);
+        req.setAttribute("next", Web.str(req, "next"));
+        req.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(req, resp);
         return;
+        }
+        req.changeSessionId();
+        req.getSession().setAttribute("user", userDao.findById(id));
+        Web.flash(req, "success", "Chào mừng! Bạn nhận được " + STARTER_COINS + " xu và chú mèo khởi đầu.");
+        Web.redirect(req, resp, "/shop");
     }
-    User u = new User();
-    u.setUsername(username); u.setFullName(fullName); u.setEmail(email);
-    u.setPasswordHash(PasswordUtil.hash(pw)); u.setCoins(STARTER_COINS);
-    int id = userDao.create(u, STARTER_PRODUCT_ID);
-    if (u.isLocked()) {
-    req.setAttribute("error", "Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên.");
-    req.setAttribute("username", username);
-    req.setAttribute("next", Web.str(req, "next"));
-    req.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(req, resp);
-    return;
-}
-    req.changeSessionId();
-    req.getSession().setAttribute("user", userDao.findById(id));
-    Web.flash(req, "success", "Chào mừng! Bạn nhận được " + STARTER_COINS + " xu và chú mèo khởi đầu.");
-    Web.redirect(req, resp, "/shop");
-}
 }
