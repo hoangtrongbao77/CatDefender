@@ -13,7 +13,7 @@
           <td>${c.sortOrder}</td><td><c:out value="${c.name}"/></td><td class="muted"><c:out value="${c.description}"/></td>
           <td>${c.diamondOnly ? 'Kim cương' : 'Xu'}</td>
           <td class="right">
-            <a class="btn btn-sm btn-ghost" href="${ctx}/admin/categories?edit=${c.id}">Sửa</a>
+            <a class="btn btn-sm btn-ghost" href="${ctx}/admin/categories?edit1=${c.id}">Sửa</a>
             <form class="inline" method="post" action="${ctx}/admin/categories">
               <input type="hidden" name="_csrf" value="${sessionScope.csrf}">
               <input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="${c.id}">
