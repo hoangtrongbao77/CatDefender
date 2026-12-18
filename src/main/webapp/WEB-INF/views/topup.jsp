@@ -8,6 +8,7 @@
 
 <form id="topupForm" class="panel" method="post" action="${ctx}/topup" style="margin-bottom:26px">
   <input type="hidden" name="_csrf" value="${sessionScope.csrf}">
+  <input type="hidden" name="method" value="QR">
   <h3>Chọn gói kim cương</h3>
   <p class="muted">Kim cương dùng để mua mèo huyền thoại. Sau khi quét QR và bấm Hoàn tất, Admin sẽ kiểm tra và duyệt cộng kim cương vào tài khoản của bạn.</p>
   <div class="packs" role="radiogroup" aria-label="Gói kim cương">
@@ -22,12 +23,6 @@
           <span class="muted"><fmt:formatNumber value="${k[2]}"/>đ</span></span></label>
     </c:forEach>
   </div>
-  <label>Phương thức thanh toán</label>
-  <div class="methods">
-    <label><input type="radio" name="method" value="MOMO" required><span>Ví MoMo</span></label>
-    <label><input type="radio" name="method" value="BANK"><span>Thẻ ngân hàng</span></label>
-    <label><input type="radio" name="method" value="QR"><span>Quét mã QR</span></label>
-  </div>
   <p><button id="btnOpenQr" class="btn btn-green" type="button">Gửi yêu cầu nạp</button>
      <a class="btn btn-ghost" href="${ctx}/wallet">Lịch sử ví</a></p>
 </form>
@@ -41,7 +36,6 @@
       Số tiền: <strong id="qrAmount" style="color:#f59e0b"></strong>
     </p>
     <p class="muted" style="font-size:0.85rem;margin-top:0">
-      Phương thức: <strong id="qrMethod"></strong> &middot;
       Nội dung CK: <strong id="qrNote" style="color:#fff"></strong>
     </p>
     <div style="background:#fff;padding:12px;border-radius:12px;display:inline-block;margin:8px 0 14px">
@@ -93,18 +87,15 @@
     const btnClose = document.getElementById('btnCloseQr');
 
     // Thay thông tin tài khoản nhận tiền thật của bạn tại đây (dùng cho VietQR)
-    const BANK_ID = 'MB';              // VD: MB, VCB, TCB, BIDV, ACB...
-    const ACCOUNT_NO = '0123456789';   // Số tài khoản nhận tiền
+    const BANK_ID = 'MB';                // VD: MB, VCB, TCB, BIDV, ACB...
+    const ACCOUNT_NO = '0123456789';     // Số tài khoản nhận tiền
     const ACCOUNT_NAME = 'CAT DEFENDER'; // Tên chủ tài khoản (không dấu)
     const USERNAME = '<c:out value="${sessionScope.user.username}"/>';
 
-    const methodLabels = { MOMO: 'Ví MoMo', BANK: 'Thẻ ngân hàng', QR: 'Quét mã QR' };
-
     btnOpen.addEventListener('click', function () {
       const pack = form.querySelector('input[name="pack"]:checked');
-      const method = form.querySelector('input[name="method"]:checked');
-      if (!pack || !method) {
-        alert('Vui lòng chọn gói kim cương và phương thức thanh toán.');
+      if (!pack) {
+        alert('Vui lòng chọn gói kim cương.');
         return;
       }
       const diamonds = pack.dataset.diamonds;
@@ -113,10 +104,8 @@
 
       document.getElementById('qrDiamonds').textContent = '+' + Number(diamonds).toLocaleString('vi-VN');
       document.getElementById('qrAmount').textContent = amount.toLocaleString('vi-VN') + 'đ';
-      document.getElementById('qrMethod').textContent = methodLabels[method.value] || method.value;
       document.getElementById('qrNote').textContent = note;
 
-      // Tự sinh mã QR động theo đúng số tiền và nội dung chuyển khoản qua VietQR
       const qrUrl = 'https://img.vietqr.io/image/' + BANK_ID + '-' + ACCOUNT_NO + '-compact2.png'
         + '?amount=' + amount
         + '&addInfo=' + encodeURIComponent(note)
@@ -130,12 +119,10 @@
       modal.style.display = 'none';
     });
 
-    // Bấm bên ngoài hộp thoại cũng đóng modal
     modal.addEventListener('click', function (e) {
       if (e.target === modal) modal.style.display = 'none';
     });
 
-    // Bấm Hoàn tất -> gửi form lên TopupServlet để tạo đơn PENDING cho Admin duyệt
     btnConfirm.addEventListener('click', function () {
       btnConfirm.disabled = true;
       btnConfirm.textContent = 'Đang gửi...';
