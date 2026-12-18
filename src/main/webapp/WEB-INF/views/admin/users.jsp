@@ -10,28 +10,38 @@
     <tr>
       <th>ID</th>
       <th>Tài khoản</th>
-      <th>Vai trò</th>
-      <th>Trạng thái</th>
-      <th class="right">Xu</th>
-      <th class="right">KC</th>
-      <th class="right">Mèo</th>
-      <th>Ngày tạo</th>
-      <th>Thao tác</th>
+      <th style="white-space:nowrap">Vai trò</th>
+      <th style="white-space:nowrap">Trạng thái</th>
+      <th class="right" style="white-space:nowrap">Xu</th>
+      <th class="right" style="white-space:nowrap">KC</th>
+      <th class="right" style="white-space:nowrap">Mèo</th>
+      <th style="white-space:nowrap">Ngày tạo</th>
+      <th style="white-space:nowrap">Thao tác</th>
     </tr>
     <c:forEach var="u" items="${users}">
       <tr>
         <td>${u.id}</td>
         <td>
           <strong><c:out value="${u.username}"/></strong> — <c:out value="${u.fullName}"/>
-          <c:if test="${not empty u.email}"><br><span class="muted" style="font-size:0.85em"><c:out value="${u.email}"/></span></c:if>
+          <c:if test="${not empty u.email}">
+            <br><span class="muted" style="font-size:0.85em"><c:out value="${u.email}"/></span>
+          </c:if>
         </td>
-        <td><span class="status ${u.admin ? '' : 'off'}">${u.admin ? 'Quản trị' : 'Người chơi'}</span></td>
-        <td><span class="status ${u.locked ? 'locked' : ''}">${u.locked ? 'Đã khóa' : 'Hoạt động'}</span></td>
-        <td class="right"><fmt:formatNumber value="${u.coins}"/></td>
-        <td class="right"><fmt:formatNumber value="${u.diamonds}"/></td>
-        <td class="right">${u.ownedCount}</td>
+        <td style="white-space:nowrap">
+          <span class="status ${u.admin ? '' : 'off'}" style="display:inline-block;white-space:nowrap">
+            ${u.admin ? 'Quản trị' : 'Người chơi'}
+          </span>
+        </td>
+        <td style="white-space:nowrap">
+          <span class="status ${u.locked ? 'locked' : ''}" style="display:inline-block;white-space:nowrap">
+            ${u.locked ? 'Đã khóa' : 'Hoạt động'}
+          </span>
+        </td>
+        <td class="right" style="white-space:nowrap"><fmt:formatNumber value="${u.coins}"/></td>
+        <td class="right" style="white-space:nowrap"><fmt:formatNumber value="${u.diamonds}"/></td>
+        <td class="right" style="white-space:nowrap">${u.ownedCount}</td>
         <td style="white-space:nowrap"><fmt:formatDate value="${u.createdAt}" pattern="dd/MM/yyyy HH:mm"/></td>
-        <td>
+        <td style="white-space:nowrap">
           <form method="post" action="${ctx}/admin/users" style="display:flex;gap:4px;align-items:center;margin-bottom:4px">
             <input type="hidden" name="_csrf" value="${sessionScope.csrf}">
             <input type="hidden" name="id" value="${u.id}">
@@ -46,7 +56,9 @@
               <input type="hidden" name="_csrf" value="${sessionScope.csrf}">
               <input type="hidden" name="id" value="${u.id}">
               <input type="hidden" name="action" value="${u.locked ? 'unlock' : 'lock'}">
-              <button class="btn btn-sm ${u.locked ? 'btn-green' : 'btn-danger'}" type="submit">${u.locked ? 'Mở khóa' : 'Khóa'}</button>
+              <button class="btn btn-sm ${u.locked ? 'btn-green' : 'btn-danger'}" type="submit" style="white-space:nowrap">
+                ${u.locked ? 'Mở khóa' : 'Khóa'}
+              </button>
             </form>
           </c:if>
         </td>
