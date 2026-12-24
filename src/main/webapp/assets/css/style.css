@@ -2,8 +2,8 @@
   --bg:#1b2530; --bg2:#222f3c; --panel:#2b3a4a; --panel2:#364859; --line:#475b70;
   --orange:#ff9d1c; --orange-d:#d97a00; --yellow:#ffd23f; --green:#8dc63f; --green-d:#5f9a1d;
   --red:#e65a50; --text:#eef3f8; --muted:#a2b4c6; --radius:14px;
-  --font-head:'Nunito','Segoe UI',system-ui,sans-serif;
-  --font-body:'Nunito','Segoe UI',system-ui,sans-serif;
+  --font-head:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;
+  --font-body:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
