@@ -41,9 +41,6 @@
     <div style="background:#fff;padding:12px;border-radius:12px;display:inline-block;margin:8px 0 14px">
       <img id="qrImage" src="" alt="Mã QR thanh toán" style="width:220px;height:220px;object-fit:contain;display:block">
     </div>
-    <p class="muted" style="font-size:0.82rem;margin:0 0 14px">
-      Sau khi chuyển khoản xong, bấm <strong>Hoàn tất</strong> để gửi yêu cầu cho Admin duyệt.
-    </p>
     <div style="display:flex;gap:8px;justify-content:center">
       <button id="btnConfirmTopup" class="btn btn-green" type="button">Hoàn tất</button>
       <button id="btnCloseQr" class="btn btn-ghost" type="button">Hủy</button>
