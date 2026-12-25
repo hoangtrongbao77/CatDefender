@@ -23,7 +23,7 @@
           <span class="muted"><fmt:formatNumber value="${k[2]}"/>đ</span></span></label>
     </c:forEach>
   </div>
-  <p><button id="btnOpenQr" class="btn btn-green" type="button">Gửi yêu cầu nạp</button>
+  <p><button id="btnOpenQr" class="btn btn-green" type="button">Nạp</button>
      <a class="btn btn-ghost" href="${ctx}/wallet">Lịch sử ví</a></p>
 </form>
 
