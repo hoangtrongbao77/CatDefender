@@ -24,6 +24,7 @@
       </c:forEach>
     </table>
   </div>
+    
   <form class="panel" method="post" action="${ctx}/admin/categories">
     <h3>${not empty editing ? 'Sửa danh mục' : 'Thêm danh mục'}</h3>
     <input type="hidden" name="_csrf" value="${sessionScope.csrf}">
